@@ -1,1 +1,2990 @@
-umbral-aureole-atelier
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#191510">
+
+    <title>Girish Lade — The Intentional Era</title>
+
+    <meta name="description" content="The personal portfolio of Girish Lade, UI/UX Designer, Full-Stack Developer and Founder of LadeStack. Thoughtful design. Purposeful engineering.">
+
+    <meta property="og:title" content="Girish Lade — The Intentional Era">
+    <meta property="og:description" content="An independent product builder's collection of design, development and digital craftsmanship.">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23191510'/%3E%3Cpath d='M32 5Q33 31 59 32Q33 33 32 59Q31 33 5 32Q31 31 32 5' fill='%23dbc4a0'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        document.documentElement.classList.add('js');
+    </script>
+
+    <style>
+        /* ======================================
+           THE INTENTIONAL ERA
+           Design system
+        ====================================== */
+
+        :root {
+            --black: #15120e;
+            --espresso: #211b15;
+            --brown: #30271e;
+            --gold: #bca17b;
+            --gold-light: #dbc4a0;
+            --ivory: #eee3d0;
+            --muted: #b5a58f;
+            --line: rgba(210, 185, 149, .22);
+
+            --display: "Bodoni Moda", "Times New Roman", serif;
+            --serif: "Cormorant Garamond", Georgia, serif;
+            --sans: "Manrope", Arial, sans-serif;
+
+            --hero-image: url("https://images.unsplash.com/photo-1702252290459-711fcbe57298?auto=format&fit=crop&w=2200&q=85");
+
+            --statue-image: url("https://images.unsplash.com/photo-1704865327435-9c547380f0fb?auto=format&fit=crop&w=1000&q=85");
+
+            --library-image: url("https://images.unsplash.com/photo-1782530707408-20619a0f5de1?auto=format&fit=crop&w=1400&q=82");
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ivory);
+            background: var(--black);
+            font-family: var(--serif);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--gold-light);
+            color: var(--black);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+        }
+
+        h1, h2, h3, p {
+            margin: 0;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--gold-light);
+            outline-offset: 6px;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 1000;
+            padding: 14px 20px;
+            background: var(--ivory);
+            color: var(--black);
+            transform: translateY(-150%);
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        .container {
+            width: min(1180px, 88%);
+            margin-inline: auto;
+        }
+
+        .section {
+            position: relative;
+            padding: 125px 0;
+        }
+
+        .eyebrow {
+            font-family: var(--sans);
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: .28em;
+            line-height: 1.8;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .section-title {
+            margin-top: 24px;
+            font-family: var(--display);
+            font-size: clamp(48px, 6.5vw, 100px);
+            font-weight: 400;
+            line-height: .98;
+            letter-spacing: -.055em;
+        }
+
+        .section-title em {
+            font-weight: 400;
+            color: var(--gold-light);
+        }
+
+        .body-copy {
+            font-size: clamp(20px, 2vw, 25px);
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        .star {
+            display: inline-block;
+            width: 34px;
+            height: 34px;
+            background: currentColor;
+            clip-path: polygon(
+                50% 0%, 56% 35%, 65% 44%,
+                100% 50%, 65% 56%, 56% 65%,
+                50% 100%, 44% 65%, 35% 56%,
+                0% 50%, 35% 44%, 44% 35%
+            );
+            color: var(--gold-light);
+            flex-shrink: 0;
+        }
+
+        .ornament {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            color: var(--gold);
+        }
+
+        .ornament::before,
+        .ornament::after {
+            content: "";
+            height: 1px;
+            width: 75px;
+            background: var(--line);
+        }
+
+        .ornament .star {
+            width: 20px;
+            height: 20px;
+        }
+
+        .text-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gold);
+            font-family: var(--sans);
+            font-size: 10px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            transition: gap .3s ease, color .3s ease;
+        }
+
+        .text-link:hover {
+            gap: 24px;
+            color: var(--gold-light);
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            min-height: 56px;
+            padding: 18px 30px;
+            border: 1px solid var(--gold);
+            background: transparent;
+            font: 500 10px var(--sans);
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            transition: background .4s, color .4s;
+        }
+
+        .button:hover {
+            color: var(--black);
+            background: var(--gold-light);
+        }
+
+        /* Subtle paper grain */
+
+        .grain {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            pointer-events: none;
+            opacity: .065;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");
+        }
+
+        .scroll-progress {
+            position: fixed;
+            inset: 0 auto auto 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-light);
+            z-index: 999;
+        }
+
+        /* ======================================
+           Navigation
+        ====================================== */
+
+        .header {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 50;
+            transition: background .4s, border .4s;
+            border-bottom: 1px solid transparent;
+        }
+
+        .header.scrolled,
+        .header.menu-open {
+            background: rgba(21, 18, 14, .96);
+            backdrop-filter: blur(18px);
+            border-color: var(--line);
+        }
+
+        .nav {
+            min-height: 82px;
+            width: min(1440px, 92%);
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            height: 40px;
+            width: 40px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            font: italic 23px var(--display);
+        }
+
+        .brand-name {
+            font-family: var(--sans);
+            font-size: 10px;
+            letter-spacing: .24em;
+            text-transform: uppercase;
+        }
+
+        .brand-name small {
+            display: block;
+            margin-top: 6px;
+            font-size: 8px;
+            color: var(--gold);
+            letter-spacing: .16em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links a {
+            font: 500 10px var(--sans);
+            letter-spacing: .17em;
+            text-transform: uppercase;
+            color: var(--muted);
+            transition: color .25s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--ivory);
+        }
+
+        .nav-contact {
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 8px;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: transparent;
+            padding: 12px;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 26px;
+            height: 1px;
+            margin: 7px 0;
+            background: var(--ivory);
+            transition: transform .3s;
+        }
+
+        .menu-open .menu-toggle span:first-child {
+            transform: translateY(4px) rotate(45deg);
+        }
+
+        .menu-open .menu-toggle span:last-child {
+            transform: translateY(-4px) rotate(-45deg);
+        }
+
+        /* ======================================
+           Hero — Reference inspired composition
+        ====================================== */
+
+        .hero {
+            min-height: 900px;
+            min-height: max(820px, 100svh);
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            background: #30271d;
+        }
+
+        .hero-background {
+            position: absolute;
+            inset: -5%;
+            z-index: -5;
+            background:
+                linear-gradient(90deg,
+                    rgba(18, 13, 8, .76),
+                    rgba(25, 19, 12, .20) 60%,
+                    rgba(20, 15, 10, .44)),
+                var(--hero-image) center 52% / cover;
+            filter: sepia(.55) saturate(.65);
+            transform: translateY(var(--parallax, 0px));
+        }
+
+        .hero-vignette {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(0deg,
+                    #15120e 0%,
+                    transparent 24%,
+                    transparent 75%,
+                    rgba(15, 11, 8, .65) 100%),
+                radial-gradient(ellipse at center,
+                    transparent 10%,
+                    rgba(12, 8, 5, .32) 100%);
+        }
+
+        .window-shadow {
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 70%;
+            height: 120%;
+            z-index: -3;
+            opacity: .42;
+            pointer-events: none;
+            background:
+                repeating-linear-gradient(
+                    148deg,
+                    transparent 0 190px,
+                    rgba(16, 12, 8, .9) 200px 224px,
+                    transparent 235px 320px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent 0 230px,
+                    rgba(16, 12, 8, .8) 240px 275px,
+                    transparent 290px 410px
+                );
+            filter: blur(5px);
+        }
+
+        .sunlight {
+            position: absolute;
+            inset: 0;
+            z-index: -4;
+            background: radial-gradient(
+                ellipse at 82% 25%,
+                rgba(231, 192, 129, .3),
+                transparent 60%
+            );
+        }
+
+        .hero-sculpture {
+            position: absolute;
+            bottom: 1%;
+            left: -3%;
+            width: min(39vw, 570px);
+            height: 68%;
+            z-index: -2;
+            background: var(--statue-image) center / cover;
+            filter: sepia(.5) saturate(.55) brightness(.8);
+            mask-image:
+                linear-gradient(to right,
+                    #000 0%, #000 50%, transparent 100%);
+            -webkit-mask-image:
+                linear-gradient(to right,
+                    #000 0%, #000 50%, transparent 100%);
+            opacity: .85;
+        }
+
+        .hero-frame {
+            position: absolute;
+            inset: 105px 4.5% 40px;
+            border: 1px solid rgba(219, 196, 160, .18);
+            pointer-events: none;
+        }
+
+        .hero-axis {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(
+                transparent,
+                rgba(219, 196, 160, .5) 20%,
+                rgba(219, 196, 160, .15) 80%,
+                transparent
+            );
+            z-index: -1;
+        }
+
+        .hero-side {
+            position: absolute;
+            font: 500 11px/2.15 var(--sans);
+            letter-spacing: .27em;
+            text-transform: uppercase;
+            color: var(--ivory);
+        }
+
+        .hero-side::after {
+            content: "";
+            width: 33px;
+            height: 1px;
+            background: var(--gold);
+            display: block;
+            margin-top: 18px;
+        }
+
+        .hero-side-left {
+            top: 18%;
+            left: 7%;
+        }
+
+        .hero-side-right {
+            right: 7%;
+            bottom: 17%;
+            text-align: right;
+        }
+
+        .hero-side-right::after {
+            margin-left: auto;
+        }
+
+        .hero-content {
+            position: relative;
+            width: min(1120px, 96%);
+            text-align: center;
+            padding: 150px 0 125px;
+        }
+
+        .hero-halo {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            width: min(43vw, 490px);
+            aspect-ratio: 1;
+            border: 1px solid rgba(219, 196, 160, .6);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .hero-halo::before {
+            content: "";
+            position: absolute;
+            inset: 9px;
+            border: 1px solid rgba(219, 196, 160, .1);
+            border-radius: inherit;
+        }
+
+        .halo-star {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 46px;
+            height: 46px;
+        }
+
+        .hero-kicker {
+            font-family: var(--serif);
+            font-size: clamp(19px, 2.2vw, 30px);
+            letter-spacing: .35em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .hero-title {
+            font-family: var(--display);
+            font-weight: 400;
+            font-optical-sizing: auto;
+            text-transform: uppercase;
+            font-size: clamp(65px, 13.5vw, 190px);
+            letter-spacing: -.075em;
+            line-height: .77;
+            text-shadow: 0 6px 45px rgba(0,0,0,.2);
+        }
+
+        .hero-title span {
+            display: block;
+        }
+
+        .hero-title .italic {
+            margin-top: 17px;
+            font-style: italic;
+            font-size: .94em;
+        }
+
+        .hero-description {
+            margin-top: 37px;
+            font-size: clamp(12px, 1.8vw, 19px);
+            letter-spacing: .29em;
+            text-transform: uppercase;
+            line-height: 1.9;
+        }
+
+        .hero-description::after {
+            content: "";
+            display: block;
+            width: 64px;
+            height: 1px;
+            background: var(--gold);
+            margin: 24px auto;
+        }
+
+        .hero-action {
+            margin-top: 16px;
+            background: rgba(21,18,14,.25);
+        }
+
+        .hero-footer {
+            position: absolute;
+            bottom: 62px;
+            left: 7%;
+            right: 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font: 500 9px var(--sans);
+            text-transform: uppercase;
+            letter-spacing: .24em;
+            color: var(--muted);
+        }
+
+        .scroll-down {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .scroll-down i {
+            width: 24px;
+            height: 36px;
+            border: 1px solid var(--gold);
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            font-style: normal;
+        }
+
+        /* ======================================
+           Chapter divider
+        ====================================== */
+
+        .chapter-divider {
+            padding: 35px 6%;
+            border-block: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            background: var(--black);
+        }
+
+        .chapter-divider span:not(.star) {
+            font-family: var(--sans);
+            font-size: 9px;
+            letter-spacing: .23em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .chapter-divider .star {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* ======================================
+           About
+        ====================================== */
+
+        .about {
+            background:
+                radial-gradient(ellipse at 10% 40%,
+                    #2b2319, transparent 60%),
+                var(--black);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: .9fr 1fr;
+            gap: clamp(55px, 9vw, 130px);
+            align-items: center;
+        }
+
+        .about-visual {
+            position: relative;
+            padding: 18px;
+            border: 1px solid var(--line);
+        }
+
+        .about-visual::before {
+            content: "";
+            position: absolute;
+            inset: -12px 12px 12px -12px;
+            border: 1px solid var(--line);
+            pointer-events: none;
+        }
+
+        .about-visual img {
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            filter: sepia(.5) saturate(.65) brightness(.83);
+        }
+
+        .visual-caption {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-top: 18px;
+            color: var(--gold);
+            font: 9px var(--sans);
+            text-transform: uppercase;
+            letter-spacing: .15em;
+        }
+
+        .visual-seal {
+            position: absolute;
+            bottom: 45px;
+            right: -35px;
+            width: 115px;
+            height: 115px;
+            display: grid;
+            place-content: center;
+            text-align: center;
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+            background: var(--espresso);
+            outline: 4px solid var(--espresso);
+        }
+
+        .visual-seal .star {
+            margin: 0 auto 7px;
+            width: 29px;
+            height: 29px;
+        }
+
+        .visual-seal small {
+            font: 8px/1.9 var(--sans);
+            text-transform: uppercase;
+            letter-spacing: .15em;
+            color: var(--gold-light);
+        }
+
+        .about-content .body-copy {
+            margin-top: 30px;
+        }
+
+        .about-content .text-link {
+            margin-top: 25px;
+        }
+
+        .signature {
+            margin-top: 35px;
+            font-family: var(--serif);
+            font-size: 44px;
+            font-style: italic;
+            color: var(--gold-light);
+            transform: rotate(-5deg);
+            transform-origin: left;
+        }
+
+        /* ======================================
+           Selected work
+        ====================================== */
+
+        .work {
+            background: #1c1712;
+            border-block: 1px solid var(--line);
+        }
+
+        .work-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 35px;
+            margin-bottom: 55px;
+        }
+
+        .work-heading .body-copy {
+            max-width: 350px;
+            font-size: 21px;
+        }
+
+        .project-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .filter {
+            border: 1px solid var(--line);
+            background: transparent;
+            padding: 12px 20px;
+            font: 500 9px var(--sans);
+            letter-spacing: .13em;
+            text-transform: uppercase;
+            transition: background .3s, color .3s;
+        }
+
+        .filter:hover,
+        .filter.active {
+            background: var(--gold-light);
+            color: var(--black);
+            border-color: var(--gold-light);
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 45px 28px;
+        }
+
+        .project[hidden] {
+            display: none !important;
+        }
+
+        .project {
+            min-width: 0;
+        }
+
+        .project-art {
+            position: relative;
+            min-height: 300px;
+            aspect-ratio: 1.6;
+            overflow: hidden;
+            isolation: isolate;
+            display: grid;
+            place-content: center;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid var(--line);
+            background:
+                radial-gradient(ellipse at 80% 10%,
+                    rgba(194, 151, 94, .18), transparent 60%),
+                #2a2118;
+            transition: border-color .4s;
+        }
+
+        .project-art::before {
+            content: "";
+            position: absolute;
+            width: 72%;
+            aspect-ratio: 1;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%,-50%);
+            border: 1px solid rgba(219,196,160,.25);
+            border-radius: 50%;
+            transition: width .8s;
+            z-index: -1;
+        }
+
+        .project-art::after {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(219,196,160,.15);
+            pointer-events: none;
+            background:
+                linear-gradient(130deg,
+                    transparent 30%,
+                    rgba(219,196,160,.055) 31% 42%,
+                    transparent 43%);
+        }
+
+        .project:hover .project-art::before {
+            width: 95%;
+        }
+
+        .project:hover .project-art {
+            border-color: var(--gold);
+        }
+
+        .art-code {
+            background: radial-gradient(
+                ellipse at top right,
+                #474031, #161811 75%);
+        }
+
+        .art-pdf {
+            background: radial-gradient(
+                ellipse at top right,
+                #775541, #2b1d16 75%);
+        }
+
+        .art-markdown {
+            background: radial-gradient(
+                ellipse at top right,
+                #5e5646, #25231c 75%);
+        }
+
+        .art-image {
+            background: radial-gradient(
+                ellipse at top right,
+                #716444, #30271a 75%);
+        }
+
+        .art-resume {
+            background: radial-gradient(
+                ellipse at top right,
+                #847560, #30271e 75%);
+        }
+
+        .art-land {
+            background: radial-gradient(
+                ellipse at top right,
+                #53563b, #22271b 75%);
+        }
+
+        .art-number {
+            position: absolute;
+            top: 26px;
+            left: 26px;
+            font: 10px var(--sans);
+            letter-spacing: .15em;
+            color: var(--gold-light);
+        }
+
+        .art-icon {
+            font-family: var(--display);
+            font-size: clamp(45px, 6vw, 75px);
+            line-height: 1;
+            font-style: italic;
+            margin-bottom: 16px;
+            color: var(--gold-light);
+            transition: transform .6s;
+        }
+
+        .project:hover .art-icon {
+            transform: translateY(-7px);
+        }
+
+        .art-title {
+            font-family: var(--display);
+            font-size: clamp(30px, 4.5vw, 59px);
+            font-weight: 400;
+            letter-spacing: -.05em;
+            line-height: 1;
+        }
+
+        .art-caption {
+            font: 9px var(--sans);
+            letter-spacing: .23em;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            margin-top: 16px;
+        }
+
+        .project-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 20px;
+            padding: 23px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .project-info h3 {
+            font-size: 30px;
+            font-weight: 500;
+            margin-bottom: 7px;
+        }
+
+        .project-info p {
+            color: var(--muted);
+            font-size: 19px;
+            line-height: 1.45;
+        }
+
+        .project-arrow {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            transition: background .3s, color .3s,
+                        transform .3s;
+        }
+
+        .project:hover .project-arrow {
+            background: var(--gold-light);
+            color: var(--black);
+            transform: rotate(10deg);
+        }
+
+        .all-work {
+            text-align: center;
+            margin-top: 55px;
+        }
+
+        /* ======================================
+           Expertise
+        ====================================== */
+
+        .expertise-heading {
+            text-align: center;
+            margin-bottom: 65px;
+        }
+
+        .expertise-heading .body-copy {
+            max-width: 600px;
+            margin: 25px auto 0;
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border: 1px solid var(--line);
+        }
+
+        .expertise-card {
+            padding: 45px 30px;
+            position: relative;
+            min-height: 330px;
+            transition: background .4s;
+        }
+
+        .expertise-card:nth-child(2),
+        .expertise-card:nth-child(3),
+        .expertise-card:nth-child(5),
+        .expertise-card:nth-child(6) {
+            border-left: 1px solid var(--line);
+        }
+
+        .expertise-card:nth-child(n+4) {
+            border-top: 1px solid var(--line);
+        }
+
+        .expertise-card:hover {
+            background: var(--espresso);
+        }
+
+        .expertise-number {
+            font: 10px var(--sans);
+            letter-spacing: .18em;
+            color: var(--gold);
+        }
+
+        .expertise-icon {
+            display: grid;
+            place-items: center;
+            height: 65px;
+            width: 65px;
+            margin: 28px 0;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            color: var(--gold-light);
+            font-size: 32px;
+        }
+
+        .expertise-card h3 {
+            font-size: 29px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .expertise-card p {
+            color: var(--muted);
+            font-size: 19px;
+            line-height: 1.5;
+        }
+
+        .tools {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 48px;
+        }
+
+        .tools span {
+            padding: 10px 17px;
+            border: 1px solid var(--line);
+            font: 10px var(--sans);
+            color: var(--muted);
+            letter-spacing: .08em;
+        }
+
+        /* ======================================
+           Philosophy — cinematic interlude
+        ====================================== */
+
+        .philosophy {
+            position: relative;
+            isolation: isolate;
+            min-height: 650px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            padding: 130px 6%;
+            overflow: hidden;
+            background: #2b2319;
+        }
+
+        .philosophy::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background: var(--library-image) center / cover;
+            filter: sepia(.65) saturate(.6);
+        }
+
+        .philosophy::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(
+                90deg,
+                rgba(19,15,10,.9),
+                rgba(19,15,10,.68),
+                rgba(19,15,10,.88)
+            );
+        }
+
+        .philosophy-frame {
+            position: absolute;
+            inset: 25px;
+            border: 1px solid rgba(219,196,160,.3);
+            pointer-events: none;
+        }
+
+        .philosophy-content {
+            max-width: 900px;
+            position: relative;
+        }
+
+        .philosophy-content .star {
+            margin-bottom: 26px;
+        }
+
+        .philosophy blockquote {
+            margin: 30px auto;
+            font-family: var(--display);
+            font-size: clamp(42px, 6.5vw, 88px);
+            font-weight: 400;
+            letter-spacing: -.045em;
+            line-height: 1.08;
+        }
+
+        .philosophy blockquote em {
+            color: var(--gold-light);
+            font-weight: 400;
+        }
+
+        .philosophy-content .body-copy {
+            max-width: 620px;
+            margin: 0 auto;
+            color: var(--ivory);
+        }
+
+        .philosophy-credit {
+            margin-top: 35px;
+            font: 10px var(--sans);
+            letter-spacing: .24em;
+            color: var(--gold-light);
+            text-transform: uppercase;
+        }
+
+        /* ======================================
+           Approach — editorial index
+        ====================================== */
+
+        .approach-grid {
+            display: grid;
+            grid-template-columns: .8fr 1fr;
+            gap: 85px;
+        }
+
+        .approach-intro .body-copy {
+            margin-top: 28px;
+        }
+
+        .approach-list {
+            border-top: 1px solid var(--line);
+        }
+
+        .approach-row {
+            padding: 28px 0;
+            display: grid;
+            grid-template-columns: 35px 1fr;
+            gap: 22px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .approach-row > span {
+            color: var(--gold);
+            font: 10px var(--sans);
+            padding-top: 12px;
+        }
+
+        .approach-row h3 {
+            font-family: var(--display);
+            font-weight: 400;
+            font-size: 34px;
+            line-height: 1.1;
+        }
+
+        .approach-row p {
+            margin-top: 9px;
+            font-size: 20px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* ======================================
+           LadeStack — independent product studio
+        ====================================== */
+
+        .studio {
+            padding: 100px 0;
+            background:
+                radial-gradient(ellipse at center,
+                    #34291d, transparent 70%),
+                #1e1812;
+            border-block: 1px solid var(--line);
+        }
+
+        .studio-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .studio-emblem {
+            min-height: 350px;
+            position: relative;
+            display: grid;
+            place-content: center;
+            text-align: center;
+        }
+
+        .studio-emblem::before,
+        .studio-emblem::after {
+            content: "";
+            position: absolute;
+            width: min(310px, 90%);
+            aspect-ratio: 1;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%,-50%);
+            border: 1px solid var(--line);
+            border-radius: 50%;
+        }
+
+        .studio-emblem::after {
+            width: min(280px, 82%);
+        }
+
+        .studio-emblem .star {
+            margin: 0 auto 22px;
+            width: 50px;
+            height: 50px;
+        }
+
+        .studio-emblem strong {
+            font: 400 48px var(--display);
+            letter-spacing: -.055em;
+        }
+
+        .studio-emblem small {
+            margin-top: 12px;
+            font: 9px var(--sans);
+            letter-spacing: .2em;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .studio-copy .section-title {
+            font-size: clamp(46px, 5vw, 76px);
+        }
+
+        .studio-copy .body-copy {
+            margin-top: 25px;
+        }
+
+        .studio-copy .text-link {
+            margin-top: 22px;
+        }
+
+        /* ======================================
+           Contact
+        ====================================== */
+
+        .contact {
+            text-align: center;
+            padding: 150px 0 110px;
+            overflow: hidden;
+        }
+
+        .contact-halo {
+            position: absolute;
+            width: min(620px, 100vw);
+            aspect-ratio: 1;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .contact-halo::after {
+            content: "";
+            position: absolute;
+            inset: 25px;
+            border: 1px solid rgba(219,196,160,.07);
+            border-radius: 50%;
+        }
+
+        .contact-content {
+            position: relative;
+        }
+
+        .contact-content > .star {
+            margin-bottom: 28px;
+            width: 45px;
+            height: 45px;
+        }
+
+        .contact .section-title {
+            font-size: clamp(55px, 9vw, 130px);
+        }
+
+        .contact .body-copy {
+            max-width: 550px;
+            margin: 25px auto;
+        }
+
+        .contact-email {
+            display: inline-block;
+            margin: 15px auto 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gold);
+            font-size: clamp(22px, 4vw, 38px);
+        }
+
+        .contact-email:hover {
+            color: var(--gold-light);
+        }
+
+        .contact-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 55px;
+        }
+
+        .social-links a {
+            font: 10px var(--sans);
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            transition: color .25s;
+        }
+
+        .social-links a:hover {
+            color: var(--ivory);
+        }
+
+        .copy-feedback {
+            display: block;
+            margin-top: 12px;
+            min-height: 20px;
+            font: 11px var(--sans);
+            color: var(--gold-light);
+        }
+
+        /* ======================================
+           Footer
+        ====================================== */
+
+        .footer {
+            border-top: 1px solid var(--line);
+            padding: 30px 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .footer p,
+        .footer a {
+            font: 9px/1.8 var(--sans);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .footer a:hover {
+            color: var(--ivory);
+        }
+
+        .back-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-top span {
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            font-size: 16px;
+        }
+
+        /* ======================================
+           Scroll animations
+        ====================================== */
+
+        .js .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition:
+                opacity 1s cubic-bezier(.2,.7,.2,1),
+                transform 1s cubic-bezier(.2,.7,.2,1);
+        }
+
+        .js .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .js .reveal-delay {
+            transition-delay: .15s;
+        }
+
+        .hero-content {
+            animation: hero-enter 1.5s
+                cubic-bezier(.2,.7,.2,1) both;
+        }
+
+        @keyframes hero-enter {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ======================================
+           Tablet and mobile
+        ====================================== */
+
+        @media (max-width: 1000px) {
+            .section {
+                padding: 95px 0;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .hero-side {
+                font-size: 9px;
+            }
+
+            .about-grid {
+                gap: 65px;
+            }
+
+            .expertise-card {
+                padding: 30px 24px;
+            }
+
+            .approach-grid {
+                gap: 45px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .container {
+                width: 88%;
+            }
+
+            .section {
+                padding: 80px 0;
+            }
+
+            .nav {
+                min-height: 70px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                inset: 70px 0 auto;
+                padding: 35px 6% 45px;
+                background: var(--black);
+                border-bottom: 1px solid var(--line);
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 28px;
+                display: none;
+            }
+
+            .menu-open .nav-links {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 790px;
+                min-height: max(760px, 100svh);
+            }
+
+            .hero-background {
+                background-position: center;
+            }
+
+            .hero-sculpture {
+                width: 65%;
+                height: 46%;
+                left: -10%;
+                bottom: 0;
+            }
+
+            .hero-frame {
+                inset: 85px 4% 32px;
+            }
+
+            .hero-content {
+                padding: 120px 0 105px;
+            }
+
+            .hero-title {
+                font-size: clamp(63px, 13.7vw, 105px);
+            }
+
+            .hero-halo {
+                width: 73vw;
+                top: 43%;
+            }
+
+            .hero-kicker {
+                font-size: 19px;
+            }
+
+            .hero-description {
+                letter-spacing: .22em;
+                font-size: 12px;
+                margin-top: 30px;
+            }
+
+            .hero-side {
+                font-size: 8px;
+                letter-spacing: .17em;
+            }
+
+            .hero-side-left {
+                top: 15%;
+                left: 8%;
+            }
+
+            .hero-side-right {
+                bottom: 14%;
+                right: 8%;
+            }
+
+            .hero-footer {
+                bottom: 47px;
+                font-size: 8px;
+                letter-spacing: .12em;
+            }
+
+            .hero-footer .edition {
+                display: none;
+            }
+
+            .chapter-divider {
+                padding: 24px 6%;
+            }
+
+            .chapter-divider span:not(.star) {
+                font-size: 8px;
+                letter-spacing: .1em;
+            }
+
+            .about-grid,
+            .studio-content,
+            .approach-grid {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .about-visual {
+                width: 94%;
+                margin: 0 auto;
+            }
+
+            .about-visual img {
+                aspect-ratio: 4 / 4.4;
+            }
+
+            .visual-seal {
+                right: -20px;
+                height: 95px;
+                width: 95px;
+            }
+
+            .work-heading {
+                display: block;
+                margin-bottom: 35px;
+            }
+
+            .work-heading .body-copy {
+                margin-top: 25px;
+                max-width: 100%;
+            }
+
+            .projects {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .project-art {
+                min-height: 250px;
+            }
+
+            .expertise-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .expertise-card {
+                padding: 28px 20px;
+                min-height: 285px;
+                border: 0 !important;
+            }
+
+            .expertise-card:nth-child(even) {
+                border-left: 1px solid var(--line) !important;
+            }
+
+            .expertise-card:nth-child(n+3) {
+                border-top: 1px solid var(--line) !important;
+            }
+
+            .expertise-card h3 {
+                font-size: 25px;
+            }
+
+            .expertise-card p {
+                font-size: 17px;
+            }
+
+            .expertise-icon {
+                height: 50px;
+                width: 50px;
+                margin: 22px 0;
+            }
+
+            .philosophy {
+                min-height: 570px;
+                padding: 100px 9%;
+            }
+
+            .philosophy-frame {
+                inset: 14px;
+            }
+
+            .studio {
+                padding: 60px 0 80px;
+            }
+
+            .studio-emblem {
+                min-height: 315px;
+            }
+
+            .contact {
+                padding: 100px 0 80px;
+            }
+
+            .footer-inner {
+                flex-wrap: wrap;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .footer-inner > p {
+                flex-basis: 100%;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .hero-title {
+                font-size: 16vw;
+            }
+
+            .expertise-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .expertise-card {
+                min-height: auto;
+                border-left: 0 !important;
+                border-top: 1px solid var(--line) !important;
+            }
+
+            .expertise-card:first-child {
+                border-top: 0 !important;
+            }
+
+            .expertise-card:nth-child(even) {
+                border-left: 0 !important;
+            }
+
+            .button {
+                padding-inline: 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .js .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+            .hero-background {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">
+        Skip to content
+    </a>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+
+    <header class="header" id="header">
+        <nav class="nav" aria-label="Main navigation">
+
+            <a class="brand" href="#home" aria-label="Girish Lade home">
+                <span class="brand-mark">G.</span>
+
+                <span class="brand-name">
+                    Girish Lade
+                    <small>Independent Atelier</small>
+                </span>
+            </a>
+
+            <button class="menu-toggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="nav-links">
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#expertise">Expertise</a></li>
+                <li><a href="#philosophy">Philosophy</a></li>
+                <li>
+                    <a class="nav-contact" href="#contact">
+                        Contact ↗
+                    </a>
+                </li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <!-- Chapter I — Hero -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-background" aria-hidden="true"></div>
+            <div class="sunlight" aria-hidden="true"></div>
+            <div class="window-shadow" aria-hidden="true"></div>
+            <div class="hero-sculpture" aria-hidden="true"></div>
+            <div class="hero-vignette" aria-hidden="true"></div>
+            <div class="hero-axis" aria-hidden="true"></div>
+            <div class="hero-frame" aria-hidden="true"></div>
+
+            <div class="hero-side hero-side-left">
+                Design<br>
+                Development<br>
+                Research<br>
+                Innovation<br>
+                Creation<br>
+                Becoming
+            </div>
+
+            <div class="hero-content">
+
+                <div class="hero-halo" aria-hidden="true">
+                    <span class="star halo-star"></span>
+                </div>
+
+                <p class="hero-kicker">The</p>
+
+                <h1 class="hero-title">
+                    <span>Intentional</span>
+                    <span class="italic">Era</span>
+                </h1>
+
+                <p class="hero-description">
+                    Girish Balaso Lade<br>
+                    A more purposeful way to create
+                </p>
+
+                <a class="button hero-action" href="#work">
+                    Explore my work
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+            </div>
+
+            <div class="hero-side hero-side-right">
+                Quieter<br>
+                Clearer<br>
+                Thoughtful<br>
+                Purposeful<br>
+                More Human
+            </div>
+
+            <div class="hero-footer">
+                <span>Pune, India</span>
+
+                <a class="scroll-down" href="#about">
+                    <i aria-hidden="true">↓</i>
+                    Discover
+                </a>
+
+                <span class="edition">
+                    Personal Archive · Vol. I
+                </span>
+            </div>
+
+        </section>
+
+        <div class="chapter-divider">
+            <span>Engineer by training</span>
+            <span class="star" aria-hidden="true"></span>
+            <span>Builder by choice</span>
+        </div>
+
+        <!-- Chapter II — About -->
+
+        <section class="section about" id="about">
+
+            <div class="container about-grid">
+
+                <div class="about-visual reveal">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1782530707408-20619a0f5de1?auto=format&fit=crop&w=1000&q=82"
+                        alt="Classical marble sculpture surrounded by historic library shelves"
+                        loading="lazy"
+                        decoding="async"
+                        width="800"
+                        height="1000">
+
+                    <div class="visual-caption">
+                        <span>Fig. 01 — Curiosity</span>
+                        <span>Esthétique</span>
+                    </div>
+
+                    <div class="visual-seal" aria-hidden="true">
+                        <span class="star"></span>
+                        <small>
+                            Create<br>
+                            With Purpose
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="about-content reveal reveal-delay">
+
+                    <p class="eyebrow">
+                        Chapter II — The Creator
+                    </p>
+
+                    <h2 class="section-title">
+                        A curious mind.<br>
+                        <em>A creative soul.</em>
+                    </h2>
+
+                    <p class="body-copy">
+                        I am Girish Lade, an independent UI/UX designer,
+                        full-stack developer and founder of LadeStack,
+                        based in Pune, India.
+                    </p>
+
+                    <p class="body-copy">
+                        My journey began with Mechanical Engineering
+                        and evolved into a passion for digital products,
+                        thoughtful interfaces and practical software.
+                        I enjoy connecting the precision of engineering
+                        with the freedom of creative exploration.
+                    </p>
+
+                    <p class="body-copy">
+                        Today, I build browser-first developer tools,
+                        privacy-conscious utilities and digital experiences
+                        designed to make everyday work simpler.
+                    </p>
+
+                    <div class="signature">Girish Lade</div>
+
+                    <a class="text-link"
+                       href="https://github.com/girishlade111"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Discover my GitHub <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Chapter III — Selected Projects -->
+
+        <section class="section work" id="work">
+
+            <div class="container">
+
+                <div class="work-heading reveal">
+
+                    <div>
+                        <p class="eyebrow">
+                            Chapter III — The Collection
+                        </p>
+
+                        <h2 class="section-title">
+                            Objects of<br>
+                            <em>Intention.</em>
+                        </h2>
+                    </div>
+
+                    <p class="body-copy">
+                        A curated collection of software products,
+                        developer utilities and digital experiments
+                        created to solve meaningful problems.
+                    </p>
+
+                </div>
+
+                <div class="project-filters"
+                     role="group"
+                     aria-label="Filter projects">
+
+                    <button class="filter active"
+                            data-filter="all"
+                            aria-pressed="true">
+                        All works
+                    </button>
+
+                    <button class="filter"
+                            data-filter="developer"
+                            aria-pressed="false">
+                        Developer tools
+                    </button>
+
+                    <button class="filter"
+                            data-filter="productivity"
+                            aria-pressed="false">
+                        Productivity
+                    </button>
+
+                    <button class="filter"
+                            data-filter="utilities"
+                            aria-pressed="false">
+                        Utilities
+                    </button>
+
+                </div>
+
+                <div class="projects">
+
+                    <!-- Project 01 -->
+
+                    <a class="project reveal"
+                       data-category="developer"
+                       href="https://code.ladestack.in/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <div class="project-art art-code">
+                            <span class="art-number">01 / 06</span>
+                            <div class="art-icon">&lt;/&gt;</div>
+                            <h3 class="art-title">GB Coder</h3>
+                            <p class="art-caption">
+                                The Digital Workshop
+                            </p>
+                        </div>
+
+                        <div class="project-info">
+                            <div>
+                                <h3>GB Coder</h3>
+                                <p>
+                                    A browser-based coding studio
+                                    for editing, prototyping and
+                                    exploring web development.
+                                </p>
+                            </div>
+                            <span class="project-arrow">↗</span>
+                        </div>
+
+                    </a>
+
+                    <!-- Project 02 -->
+
+                    <a class="project reveal"
+                       data-category="productivity utilities"
+                       href="https://pdf.ladestack.in/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <div class="project-art art-pdf">
+                            <span class="art-number">02 / 06</span>
+                            <div class="art-icon">P.</div>
+                            <h3 class="art-title">LS PDF</h3>
+                            <p class="art-caption">
+                                The Document Atelier
+                            </p>
+                        </div>
+
+                        <div class="project-info">
+                            <div>
+                                <h3>LS PDF</h3>
+                                <p>
+                                    A local-first toolkit designed
+                                    for organizing, editing and
+                                    converting PDF documents.
+                                </p>
+                            </div>
+                            <span class="project-arrow">↗</span>
+                        </div>
+
+                    </a>
+
+                    <!-- Project 03 -->
+
+                    <a class="project reveal"
+                       data-category="developer productivity"
+                       href="https://md2pdf.ladestack.in/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <div class="project-art art-markdown">
+                            <span class="art-number">03 / 06</span>
+                            <div class="art-icon">M.</div>
+                            <h3 class="art-title">MD2PDF</h3>
+                            <p class="art-caption">
+                                The Art of Documentation
+                            </p>
+                        </div>
+
+                        <div class="project-info">
+                            <div>
+                                <h3>MD2PDF</h3>
+                                <p>
+                                    Transform Markdown content
+                                    and documentation into
+                                    beautifully organized PDFs.
+                                </p>
+                            </div>
+                            <span class="project-arrow">↗</span>
+                        </div>
+
+                    </a>
+
+                    <!-- Project 04 -->
+
+                    <a class="project reveal"
+                       data-category="utilities"
+                       href="https://img.ladestack.in/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <div class="project-art art-image">
+                            <span class="art-number">04 / 06</span>
+                            <div class="art-icon">◎</div>
+                            <h3 class="art-title">LS Image</h3>
+                            <p class="art-caption">
+                                Less, But Better
+                            </p>
+                        </div>
+
+                        <div class="project-info">
+                            <div>
+                                <h3>LS Image Compressor</h3>
+                                <p>
+                                    Browser-based image compression,
+                                    resizing and format conversion
+                                    with a privacy-conscious approach.
+                                </p>
+                            </div>
+                            <span class="project-arrow">↗</span>
+                        </div>
+
+                    </a>
+
+                    <!-- Project 05 -->
+
+                    <a class="project reveal"
+                       data-category="productivity"
+                       href="https://resume.ladestack.in/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <div class="project-art art-resume">
+                            <span class="art-number">05 / 06</span>
+                            <div class="art-icon">R.</div>
+                            <h3 class="art-title">Swift Resume</h3>
+                            <p class="art-caption">
+                                A Personal Narrative
+                            </p>
+                        </div>
+
+                        <div class="project-info">
+                            <div>
+                                <h3>Swift Resume</h3>
+                                <p>
+                                    Create structured professional
+                                    resumes with thoughtful templates,
+                                    live preview and PDF export.
+                                </p>
+                            </div>
+                            <span class="project-arrow">↗</span>
+                        </div>
+
+                    </a>
+
+                    <!-- Project 06 -->
+
+                    <a class="project reveal"
+                       data-category="utilities"
+                       href="https://land.ladestack.in/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <div class="project-art art-land">
+                            <span class="art-number">06 / 06</span>
+                            <div class="art-icon">◇</div>
+                            <h3 class="art-title">Bharat Land</h3>
+                            <p class="art-caption">
+                                Roots &amp; Measurements
+                            </p>
+                        </div>
+
+                        <div class="project-info">
+                            <div>
+                                <h3>Bharat Land Converter</h3>
+                                <p>
+                                    A region-aware utility for
+                                    exploring standard and
+                                    traditional Indian land-area units.
+                                </p>
+                            </div>
+                            <span class="project-arrow">↗</span>
+                        </div>
+
+                    </a>
+
+                </div>
+
+                <div class="all-work">
+                    <a class="button"
+                       href="https://ladestack.in/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Explore the LadeStack ecosystem ↗
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Chapter IV — Expertise -->
+
+        <section class="section expertise" id="expertise">
+
+            <div class="container">
+
+                <div class="expertise-heading reveal">
+
+                    <div class="ornament" aria-hidden="true">
+                        <span class="star"></span>
+                    </div>
+
+                    <p class="eyebrow" style="margin-top: 26px;">
+                        Chapter IV — The Craft
+                    </p>
+
+                    <h2 class="section-title">
+                        The disciplines<br>
+                        <em>of creation.</em>
+                    </h2>
+
+                    <p class="body-copy">
+                        Where analytical thinking meets visual sensitivity,
+                        and curiosity becomes useful digital experiences.
+                    </p>
+
+                </div>
+
+                <div class="expertise-grid">
+
+                    <article class="expertise-card reveal">
+                        <span class="expertise-number">I.</span>
+                        <div class="expertise-icon" aria-hidden="true">✳</div>
+                        <h3>UI/UX Design</h3>
+                        <p>
+                            Interface design, design systems,
+                            accessibility, visual hierarchy
+                            and intuitive user journeys.
+                        </p>
+                    </article>
+
+                    <article class="expertise-card reveal">
+                        <span class="expertise-number">II.</span>
+                        <div class="expertise-icon" aria-hidden="true">⌘</div>
+                        <h3>Frontend Engineering</h3>
+                        <p>
+                            Responsive interfaces, modern web
+                            frameworks, performance optimization
+                            and thoughtful interactions.
+                        </p>
+                    </article>
+
+                    <article class="expertise-card reveal">
+                        <span class="expertise-number">III.</span>
+                        <div class="expertise-icon" aria-hidden="true">∞</div>
+                        <h3>Full-Stack Development</h3>
+                        <p>
+                            APIs, application architecture,
+                            storage, authentication patterns
+                            and practical software integrations.
+                        </p>
+                    </article>
+
+                    <article class="expertise-card reveal">
+                        <span class="expertise-number">IV.</span>
+                        <div class="expertise-icon" aria-hidden="true">✦</div>
+                        <h3>AI &amp; Automation</h3>
+                        <p>
+                            Exploring AI agents, model APIs,
+                            provider-independent workflows
+                            and AI-assisted development.
+                        </p>
+                    </article>
+
+                    <article class="expertise-card reveal">
+                        <span class="expertise-number">V.</span>
+                        <div class="expertise-icon" aria-hidden="true">◈</div>
+                        <h3>Product Development</h3>
+                        <p>
+                            Turning early concepts into useful
+                            products through research,
+                            prototyping and continuous iteration.
+                        </p>
+                    </article>
+
+                    <article class="expertise-card reveal">
+                        <span class="expertise-number">VI.</span>
+                        <div class="expertise-icon" aria-hidden="true">◎</div>
+                        <h3>Browser-First Computing</h3>
+                        <p>
+                            Client-side utilities, local-first
+                            architectures, browser runtimes
+                            and developer experiences.
+                        </p>
+                    </article>
+
+                </div>
+
+                <div class="tools reveal" aria-label="Technologies">
+                    <span>HTML &amp; CSS</span>
+                    <span>JavaScript</span>
+                    <span>TypeScript</span>
+                    <span>React</span>
+                    <span>Next.js</span>
+                    <span>Astro</span>
+                    <span>Node.js</span>
+                    <span>Monaco Editor</span>
+                    <span>WebContainers</span>
+                    <span>GitHub</span>
+                    <span>Figma</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Chapter V — Philosophy -->
+
+        <section class="philosophy" id="philosophy">
+
+            <div class="philosophy-frame" aria-hidden="true"></div>
+
+            <div class="philosophy-content reveal">
+
+                <span class="star" aria-hidden="true"></span>
+
+                <p class="eyebrow">
+                    Chapter V — A Way of Being
+                </p>
+
+                <blockquote>
+                    Create with clarity.<br>
+                    Build with purpose.<br>
+                    <em>Leave less noise.</em>
+                </blockquote>
+
+                <p class="body-copy">
+                    I believe good software should be useful,
+                    understandable and respectful of the people
+                    who use it. The most meaningful technology
+                    removes unnecessary complexity.
+                </p>
+
+                <p class="philosophy-credit">
+                    A design philosophy · Girish Lade
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Chapter VI — Process -->
+
+        <section class="section approach" id="approach">
+
+            <div class="container approach-grid">
+
+                <div class="approach-intro reveal">
+
+                    <p class="eyebrow">
+                        Chapter VI — The Method
+                    </p>
+
+                    <h2 class="section-title">
+                        Beauty in<br>
+                        <em>the process.</em>
+                    </h2>
+
+                    <p class="body-copy">
+                        An engineering mindset, guided by curiosity
+                        and a belief that every decision should
+                        have a reason.
+                    </p>
+
+                </div>
+
+                <div class="approach-list reveal">
+
+                    <article class="approach-row">
+                        <span>01.</span>
+                        <div>
+                            <h3>Observe &amp; Understand</h3>
+                            <p>
+                                Explore the problem, understand the
+                                context and identify what people
+                                actually need.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="approach-row">
+                        <span>02.</span>
+                        <div>
+                            <h3>Imagine &amp; Simplify</h3>
+                            <p>
+                                Translate complexity into a clear
+                                concept, a coherent system and
+                                an intuitive experience.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="approach-row">
+                        <span>03.</span>
+                        <div>
+                            <h3>Design &amp; Build</h3>
+                            <p>
+                                Connect aesthetics with functionality
+                                through thoughtful design and
+                                maintainable engineering.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="approach-row">
+                        <span>04.</span>
+                        <div>
+                            <h3>Refine &amp; Evolve</h3>
+                            <p>
+                                Test assumptions, improve details
+                                and continue learning from the
+                                product's real-world use.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Chapter VII — LadeStack -->
+
+        <section class="studio" id="ladestack">
+
+            <div class="container studio-content">
+
+                <div class="studio-emblem reveal">
+
+                    <span class="star" aria-hidden="true"></span>
+
+                    <strong>LadeStack</strong>
+
+                    <small>Independent Digital Ecosystem</small>
+
+                </div>
+
+                <div class="studio-copy reveal">
+
+                    <p class="eyebrow">
+                        Chapter VII — The Independent Studio
+                    </p>
+
+                    <h2 class="section-title">
+                        Built for<br>
+                        <em>the curious.</em>
+                    </h2>
+
+                    <p class="body-copy">
+                        LadeStack is my independent product ecosystem,
+                        created to make powerful digital tools more
+                        approachable for developers, students,
+                        creators and everyday users.
+                    </p>
+
+                    <p class="body-copy">
+                        From browser-based coding environments to
+                        practical document and image utilities,
+                        the mission remains the same: useful software,
+                        thoughtful design and fewer barriers.
+                    </p>
+
+                    <a class="text-link"
+                       href="https://ladestack.in/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Visit LadeStack <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Chapter VIII — Contact -->
+
+        <section class="section contact" id="contact">
+
+            <div class="contact-halo" aria-hidden="true"></div>
+
+            <div class="container contact-content reveal">
+
+                <span class="star" aria-hidden="true"></span>
+
+                <p class="eyebrow">
+                    Chapter VIII — A New Beginning
+                </p>
+
+                <h2 class="section-title">
+                    Let's create<br>
+                    <em>something.</em>
+                </h2>
+
+                <p class="body-copy">
+                    Have an interesting idea, a creative challenge
+                    or a meaningful product to build?
+                    I would love to hear about it.
+                </p>
+
+                <a class="contact-email"
+                   href="mailto:admin@ladestack.in">
+                    admin@ladestack.in
+                </a>
+
+                <div class="contact-actions">
+
+                    <a class="button"
+                       href="mailto:admin@ladestack.in">
+                        Begin a conversation ↗
+                    </a>
+
+                    <button class="button" id="copy-email">
+                        Copy email
+                    </button>
+
+                </div>
+
+                <span class="copy-feedback"
+                      id="copy-feedback"
+                      role="status"
+                      aria-live="polite"></span>
+
+                <div class="social-links">
+
+                    <a href="https://github.com/girishlade111"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        GitHub ↗
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/girish-lade/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        LinkedIn ↗
+                    </a>
+
+                    <a href="https://www.instagram.com/girish_lade_/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Instagram ↗
+                    </a>
+
+                    <a href="https://codepen.io/Girish-Lade-the-looper"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        CodePen ↗
+                    </a>
+
+                </div>
+
+                <div class="ornament"
+                     style="margin-top: 50px;"
+                     aria-hidden="true">
+                    <span class="star"></span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <div class="container footer-inner">
+
+            <p>
+                © <span id="year">2026</span> Girish Balaso Lade.
+            </p>
+
+            <p>
+                Designed with intention. Built with curiosity.
+            </p>
+
+            <a class="back-top" href="#home">
+                Back to top <span aria-hidden="true">↑</span>
+            </a>
+
+        </div>
+
+        <div class="container"
+             style="text-align:center; margin-top:22px;">
+
+            <p>
+                Visual references:
+                <a href="https://unsplash.com/photos/pJuBU0Q5d9c"
+                   target="_blank"
+                   rel="noopener noreferrer">Desiree Goulden</a>
+                ·
+                <a href="https://unsplash.com/photos/fagPUNE8Pj4"
+                   target="_blank"
+                   rel="noopener noreferrer">Andy Bodemer</a>
+                ·
+                <a href="https://unsplash.com/photos/ov8B1TrWb0g"
+                   target="_blank"
+                   rel="noopener noreferrer">Jameson Berrios</a>
+                / Unsplash
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script>
+        (() => {
+            "use strict";
+
+            const header = document.querySelector(".header");
+            const progress = document.querySelector(".scroll-progress");
+            const hero = document.querySelector(".hero");
+            const menuButton = document.querySelector(".menu-toggle");
+            const navLinks = document.querySelectorAll(".nav-links a");
+            const motionPreference = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            );
+
+            // Automatically update copyright year.
+
+            document.getElementById("year").textContent =
+                new Date().getFullYear();
+
+            // Accessible responsive navigation.
+
+            function closeMenu() {
+                header.classList.remove("menu-open");
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.setAttribute("aria-label", "Open navigation");
+            }
+
+            menuButton.addEventListener("click", () => {
+                const isOpen = header.classList.toggle("menu-open");
+
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    String(isOpen)
+                );
+
+                menuButton.setAttribute(
+                    "aria-label",
+                    isOpen ? "Close navigation" : "Open navigation"
+                );
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener("click", closeMenu);
+            });
+
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape") {
+                    const wasOpen =
+                        header.classList.contains("menu-open");
+
+                    closeMenu();
+
+                    if (wasOpen) menuButton.focus();
+                }
+            });
+
+            document.addEventListener("click", event => {
+                if (!header.contains(event.target)) {
+                    closeMenu();
+                }
+            });
+
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 760) closeMenu();
+            }, { passive: true });
+
+            // Lightweight scroll effects.
+            // requestAnimationFrame avoids redundant DOM writes.
+
+            let scrollScheduled = false;
+
+            function updateScroll() {
+                const y = window.scrollY;
+
+                const maxScroll =
+                    document.documentElement.scrollHeight -
+                    window.innerHeight;
+
+                const percent = maxScroll > 0
+                    ? Math.min(100, Math.max(0, y / maxScroll * 100))
+                    : 0;
+
+                progress.style.width = percent + "%";
+
+                header.classList.toggle("scrolled", y > 35);
+
+                if (
+                    !motionPreference.matches &&
+                    y < hero.offsetHeight
+                ) {
+                    hero.style.setProperty(
+                        "--parallax",
+                        Math.min(y * .11, 65) + "px"
+                    );
+                }
+
+                scrollScheduled = false;
+            }
+
+            window.addEventListener("scroll", () => {
+                if (!scrollScheduled) {
+                    requestAnimationFrame(updateScroll);
+                    scrollScheduled = true;
+                }
+            }, { passive: true });
+
+            updateScroll();
+
+            // Progressive scroll reveal.
+
+            const revealElements =
+                document.querySelectorAll(".reveal");
+
+            let revealObserver;
+
+            if (
+                "IntersectionObserver" in window &&
+                !motionPreference.matches
+            ) {
+                revealObserver = new IntersectionObserver(
+                    entries => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add("visible");
+                                revealObserver.unobserve(entry.target);
+                            }
+                        });
+                    },
+                    {
+                        threshold: .08,
+                        rootMargin: "0px 0px -20px 0px"
+                    }
+                );
+
+                revealElements.forEach(element => {
+                    revealObserver.observe(element);
+                });
+
+            } else {
+                revealElements.forEach(element => {
+                    element.classList.add("visible");
+                });
+            }
+
+            motionPreference.addEventListener?.("change", event => {
+                if (event.matches) {
+                    revealObserver?.disconnect();
+
+                    revealElements.forEach(element => {
+                        element.classList.add("visible");
+                    });
+
+                    hero.style.setProperty("--parallax", "0px");
+                }
+            });
+
+            // Project category filtering.
+
+            const filters = document.querySelectorAll(".filter");
+            const projects = document.querySelectorAll(".project");
+
+            filters.forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    filters.forEach(item => {
+                        item.classList.remove("active");
+                        item.setAttribute("aria-pressed", "false");
+                    });
+
+                    button.classList.add("active");
+                    button.setAttribute("aria-pressed", "true");
+
+                    const category = button.dataset.filter;
+
+                    projects.forEach(project => {
+
+                        const categories =
+                            project.dataset.category.split(" ");
+
+                        const matches =
+                            category === "all" ||
+                            categories.includes(category);
+
+                        project.hidden = !matches;
+
+                        if (matches) {
+                            project.classList.add("visible");
+
+                            if (!motionPreference.matches &&
+                                typeof project.animate === "function") {
+
+                                project.animate(
+                                    [
+                                        {
+                                            opacity: 0,
+                                            transform: "translateY(10px)"
+                                        },
+                                        {
+                                            opacity: 1,
+                                            transform: "translateY(0)"
+                                        }
+                                    ],
+                                    {
+                                        duration: 400,
+                                        easing: "ease-out"
+                                    }
+                                );
+                            }
+                        }
+                    });
+
+                    updateScroll();
+                });
+            });
+
+            // Active navigation state.
+
+            if ("IntersectionObserver" in window) {
+
+                const sectionObserver = new IntersectionObserver(
+                    entries => {
+
+                        entries.forEach(entry => {
+
+                            if (!entry.isIntersecting) return;
+
+                            navLinks.forEach(link => {
+
+                                const active =
+                                    link.getAttribute("href") ===
+                                    "#" + entry.target.id;
+
+                                link.classList.toggle(
+                                    "active",
+                                    active
+                                );
+
+                                if (active) {
+                                    link.setAttribute(
+                                        "aria-current",
+                                        "location"
+                                    );
+                                } else {
+                                    link.removeAttribute("aria-current");
+                                }
+
+                            });
+                        });
+                    },
+                    {
+                        rootMargin: "-25% 0px -50% 0px",
+                        threshold: 0
+                    }
+                );
+
+                navLinks.forEach(link => {
+                    const section = document.querySelector(
+                        link.getAttribute("href")
+                    );
+
+                    if (section) sectionObserver.observe(section);
+                });
+
+            }
+
+            // Copy professional email to clipboard.
+
+            const copyButton = document.getElementById("copy-email");
+            const feedback = document.getElementById("copy-feedback");
+
+            let feedbackTimer;
+
+            copyButton.addEventListener("click", async () => {
+
+                const email = "admin@ladestack.in";
+
+                try {
+
+                    if (!navigator.clipboard) {
+                        throw new Error("Clipboard unavailable");
+                    }
+
+                    await navigator.clipboard.writeText(email);
+
+                    feedback.textContent = "Email copied to clipboard.";
+                    copyButton.textContent = "Copied ✓";
+
+                } catch {
+
+                    // Graceful fallback for restricted browsers.
+
+                    const field = document.createElement("textarea");
+
+                    field.value = email;
+                    field.style.position = "fixed";
+                    field.style.opacity = "0";
+
+                    document.body.appendChild(field);
+                    field.select();
+
+                    let copied = false;
+
+                    try {
+                        copied = document.execCommand("copy");
+                    } catch {
+                        copied = false;
+                    }
+
+                    field.remove();
+                    copyButton.focus();
+
+                    if (copied) {
+                        feedback.textContent =
+                            "Email copied to clipboard.";
+
+                        copyButton.textContent = "Copied ✓";
+                    } else {
+                        feedback.textContent =
+                            "Please copy admin@ladestack.in manually.";
+                    }
+                }
+
+                clearTimeout(feedbackTimer);
+
+                feedbackTimer = setTimeout(() => {
+                    copyButton.textContent = "Copy email";
+                    feedback.textContent = "";
+                }, 3000);
+            });
+
+            // Hide broken inline images gracefully.
+            // The surrounding design remains intact.
+
+            document.querySelectorAll("img").forEach(img => {
+
+                function showFallback() {
+                    img.style.minHeight = "300px";
+                    img.style.background =
+                        "linear-gradient(135deg,#473827,#1c1712)";
+                }
+
+                img.addEventListener("error", showFallback);
+
+                if (img.complete && img.naturalWidth === 0) {
+                    showFallback();
+                }
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
